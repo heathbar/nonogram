@@ -1,36 +1,35 @@
 [gd_scene format=3 uid="uid://drfoosof1metn"]
 
 [ext_resource type="Script" uid="uid://wcmolx2b0x2d" path="res://scripts/game.gd" id="1_ibkli"]
-
-[sub_resource type="Theme" id="Theme_qbsmt"]
+[ext_resource type="Texture2D" uid="uid://chtjq84f8v7pa" path="res://assets/icons/close-icon.png" id="2_cpr0p"]
+[ext_resource type="Texture2D" uid="uid://bsmsfo5m5f0cu" path="res://assets/icons/fill-icon.png" id="3_78awf"]
 
 [node name="Game" type="Node2D" unique_id=1479476264]
 script = ExtResource("1_ibkli")
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1622648181]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1039647704]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 offset_right = 1080.0
 offset_bottom = 1920.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
 
-[node name="ColorRect" type="ColorRect" parent="CenterContainer" unique_id=1087553474]
-custom_minimum_size = Vector2(20, 20)
-layout_mode = 2
-color = Color(0.057990693, 0, 0.43557248, 1)
-
-[node name="VBox" type="VBoxContainer" parent="CenterContainer" unique_id=736154831]
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer" unique_id=1569400620]
 layout_mode = 2
 
-[node name="TopClues" type="HBoxContainer" parent="CenterContainer/VBox" unique_id=2086632314]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/CenterContainer" unique_id=1343757442]
 layout_mode = 2
+theme_override_constants/separation = 48
 
-[node name="HBox" type="HBoxContainer" parent="CenterContainer/VBox" unique_id=1320917112]
+[node name="Button" type="Button" parent="VBoxContainer/CenterContainer/HBoxContainer" unique_id=471800625]
 layout_mode = 2
+toggle_mode = true
+icon = ExtResource("2_cpr0p")
 
-[node name="LeftClues" type="VBoxContainer" parent="CenterContainer/VBox/HBox" unique_id=1599374568]
+[node name="Button2" type="Button" parent="VBoxContainer/CenterContainer/HBoxContainer" unique_id=18333253]
 layout_mode = 2
-
-[node name="GridContainer" type="GridContainer" parent="CenterContainer/VBox/HBox" unique_id=1191186034]
-layout_mode = 2
-theme = SubResource("Theme_qbsmt")
-
-[node name="CheckButton" type="CheckButton" parent="CenterContainer/VBox" unique_id=1394947690]
-layout_mode = 2
+toggle_mode = true
+icon = ExtResource("3_78awf")
