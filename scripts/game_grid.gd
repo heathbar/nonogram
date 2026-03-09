@@ -9,9 +9,11 @@ const close_icon = preload("res://assets/icons/close-icon.png")
 @onready var bg = $BackgroundColor
 @onready var root_vbox = $VBoxContainer
 
-var input_mode:bool = true;
+var input_mode:bool = true
 var CELL_SIZE = 0
 var GRID_SIZE = 0
+
+var is_dragging = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -114,9 +116,9 @@ func init(grid_size, cell_size):
 		root_vbox.add_child(row_box)
 		
 	root_vbox.add_child(vspacer.duplicate())
-	
-		
-			
+	root_vbox.gui_input.connect(_gui_input)
+
+
 
 func _create_clue_label(text: String):
 	var lbl = Label.new()
@@ -134,19 +136,73 @@ func _create_button(position: Vector2):
 	button.custom_minimum_size = Vector2(CELL_SIZE, CELL_SIZE)
 	button.size = Vector2(CELL_SIZE, CELL_SIZE)
 	button.expand_icon = true
-	
-	button.pressed.connect(_on_button_pressed.bind(button, position))
+	button.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
+	#button.pressed.connect(_on_button_pressed.bind(button, position))
+	#button.mouse_entered.connect(_on_button_mouse_entered.bind(button))
+	#button.button_up.connect(_on_button_up.bind(button))
+	#button.gui_input.connect(_on_button_gui_input.bind(button))
 	
 	return button
 
-func _on_button_pressed(button: Button, position: Vector2):
-	print(position)
-	button.disabled = true
+#func _on_button_pressed(button: Button, position: Vector2):
+	#button.disabled = true
+#
+	#if input_mode:
+		#button.icon = fill_icon
+	#else:
+		#button.icon = close_icon
+
+#func _on_button_gui_input(event, button: Button):
+	#if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		#if event.pressed:
+			#is_dragging = true
+			#button.disabled = true
+#
+			#if input_mode:
+				#button.icon = fill_icon
+			#else:
+				#button.icon = close_icon
+
+
+func _gui_input(event):
+	# Stop painting when drag is released
+	if event is InputEventScreenTouch or (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT):
+		if event.pressed:
+			print('is dragging')
+			is_dragging = true
+			_is_button_at_position(event.position)
+		else:
+			is_dragging = false
+		
+	if event is InputEventScreenDrag or (event is InputEventMouseMotion and is_dragging):
+		_is_button_at_position(event.position)
+
+#func _on_button_mouse_entered(button: Button):
+	#if is_dragging:
+		#button.disabled = true
+		#if input_mode:
+			#button.icon = fill_icon
+		#else:
+			#button.icon = close_icon
+
+func _is_button_at_position(pos: Vector2):
+	for hbox in root_vbox.get_children():
+		for child in hbox.get_children():
+			print(child)
+			if child is Button:
+				if not child.has_meta("was_dragged_over"):
+					child.button_disabled = true
+					child.set_meta("was_dragged_over", true)
+				else:
+					child.remove_meta("was_dragged_over")
+
+func _input(event):
+	if event is InputEventScreenTouch and not event.pressed:
+		is_dragging = false
+		for hbox in root_vbox:
+			for child in hbox.get_children():
+				if child is Button:
+					child.remove_meta("was_dragged_over")
 	
-	if input_mode:
-		button.icon = fill_icon
-	else:
-		button.icon = close_icon
-	
-func _on_toggle_toggled(state):
+func toggle_input(state):
 	input_mode = state
